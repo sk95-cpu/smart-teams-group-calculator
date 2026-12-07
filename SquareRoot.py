@@ -27,69 +27,77 @@ import math
     #check if the user enter a number not text and symbols
     # print the sqaure root  of  the number /// ****Mohammad Adeli****
 
-Choice=0
-while Choice!=6:
-    print("Choose the application :From Below list\n 1 for Addition \t 2 for Subtraction\t 3 for Multipication \n 4 for Division \t  5 for Square Root and 6 for Exit")
-    choice_input = (input("Enter your choice from 1 to 6\n "))
-    if not choice_input.isdigit():
-         Choice = float(choice_input)
-         continue
+import math
+
+Choice = 0
+
+while Choice != 6:
+
+    print("\nChoose the application from the list below:")
+    print("1 for Addition")
+    print("2 for Subtraction")
+    print("3 for Multiplication")
+    print("4 for Division")
+    print("5 for Square Root")
+    print("6 for Exit")
+
+    Choice = int(input("\nEnter your choice from 1 to 6: "))
 
     if Choice == 1:
-                print("you Choice is Adddition")
-                num1 = input("Enter first number: ")
-                num2 = input("Enter second number: ")
-                if num1.isdigit() and num2.isdigit():
-                    number1= float(num1)
-                    number2 = float(num2)
-                    result = number1+number2
-                    print("The sum is:", result)
-                else:
-                    print("Invalid entry! Please enter numbers only.")
-    
-    elif Choice==2:
-            print("Subtraction (-)")
-            print("enter the first number")
-            print("enter the second number")
-    elif Choice==3:
-            print("Multipication (*)")
-            print("enter the first number")
-            print("enter the second number")
-    elif Choice==4:
-            print("division (/)")
-            def divide(num1, num2):
-                if num2 == 0:
-                    return "Error: Cannot divide by zero"
-                return num1 / num2
-            print("Division Calculator")
+        print("\nAddition")
 
-            number1 = input("Enter the first number: ")
-            number2 = input("Enter the second number: ")
+        num1 = float(input("Enter first number: "))
+        num2 = float(input("Enter second number: "))
 
-            try:
-                number1 = float(number1)
-                number2 = float(number2)
+        result = num1 + num2
+        print("The sum is:", result)
 
-                result = divide(number1, number2)
+    elif Choice == 2:
+        print("\nSubtraction")
 
-                print("Result:", result)
+        num1 = float(input("Enter first number: "))
+        num2 = float(input("Enter second number: "))
 
-            except ValueError:
-                print("Error: Please enter numbers only.")
-    elif Choice==5:
-            print("Square Root\n")
-            num=  float(input("Enter a number to get its Square Root\n")) 
-            print ("You Entered ",+ num)
-            if num>0 :
-                
-                result = math.sqrt(num)
-                print("The Squar Root is\n ",+result)
-       
-    elif Choice==6:
-            print("Goood Buuy!!!!")
-    else :
-            print("invalid Chioce")
-    
+        result = num1 - num2
+        print("The difference is:", result)
+
+    elif Choice == 3:
+        print("\nMultiplication")
+
+        num1 = float(input("Enter first number: "))
+        num2 = float(input("Enter second number: "))
+
+        result = num1 * num2
+        print(num1, "*", num2, "=", result)
+
+    elif Choice == 4:
+        print("\nDivision")
+
+        num1 = float(input("Enter first number: "))
+        num2 = float(input("Enter second number: "))
+
+        if num2 == 0:
+            print("Error: Cannot divide by zero")
+        else:
+            result = num1 / num2
+            print("Result:", result)
+
+    elif Choice == 5:
+        print("\nSquare Root")
+
+        num = float(input("Enter a number: "))
+
+        if num >= 0:
+            result = math.sqrt(num)
+            print("The Square Root is:", result)
+        else:
+            print("Cannot calculate the square root of a negative number")
+
+    elif Choice == 6:
+        print("Good Bye!")
+
+    else:
+        print("Invalid choice. Please enter a number from 1 to 6.")
 
         
          
